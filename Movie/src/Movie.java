@@ -25,9 +25,9 @@ public class Movie {
         this.movieRating = movieRating;
     }
 
-    public void addMovie(Scanner sc){
-        System.out.println("Please input movie's name:");
-        String name = sc.nextLine();
+    @Override
+    public String toString() {
+        return  "Movie name: " + movieName + ", Movie rating: " + movieRating;
     }
 }
 
