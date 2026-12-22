@@ -10,36 +10,31 @@ public class Main {
             System.out.println("Please choose one of the following options: \n" +
                     "0.Press 0 to exit \n" +
                     "1.Input movies \n" +
-                    "2.Display movies and ratings \n");
+                    "2.Display movies and ratings \n" +
+                    "3.Press 3 to input more movies");
+
             int option = sc.nextInt();
             sc.nextLine();
 
 
             if (option == 0) {
-                System.out.println("You are exiting program");
+                System.out.println("Exiting program");
                 return;
             } else if (option == 1) {
                 addMovies(sc, movies);
             } else if (option == 2) {
                 displayMoviesAndRatings(movies);
+            } else if (option == 3) {
+                movies = additionalMovies(sc,movies);
             } else {
                 System.out.println("Invalid option.Please try again");
             }
         }
     }
 
-    public static void addMovies(Scanner sc, Movie[] movies) {
+    public static void addMovies(Scanner sc,Movie[] movies) {
         for (int i = 0; i < movies.length; i++) {
-            System.out.println("Please input movie name:");
-            String name = sc.nextLine();
-
-            System.out.println("Please input movie rating:");
-            double rating = sc.nextDouble();
-            sc.nextLine();
-
-            Movie movie = new Movie(name, rating);
-
-            movies[i] = movie;
+            movies[i] = movieInfo(sc);
         }
     }
 
@@ -48,5 +43,33 @@ public class Main {
         for (int i = 0; i < movies.length; i++) {
             System.out.println(movies[i]);
         }
+    }
+
+    public static Movie[] additionalMovies(Scanner sc, Movie [] movies){
+        System.out.println("How many movies would you like to add?:");
+        int movieCount = sc.nextInt();
+        sc.nextLine();
+
+        Movie [] newMovies = new Movie[movies.length + movieCount];
+
+        for(int i = 0; i< movies.length; i++){
+            newMovies [i] = movies[i];
+        }
+
+        for (int i = movies.length;i < newMovies.length; i++){
+            newMovies[i] = movieInfo(sc);
+        }
+        return newMovies;
+    }
+    public static Movie movieInfo(Scanner sc){
+        System.out.println("Please input movie name:");
+        String name = sc.nextLine();
+
+        System.out.println("Please input movie rating:");
+        double rating = sc.nextDouble();
+        sc.nextLine();
+
+        Movie movie = new Movie(name, rating);
+        return movie;
     }
 }

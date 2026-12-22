@@ -27,7 +27,7 @@ public class Movie {
 
     @Override
     public String toString() {
-        return  "Movie name: " + movieName + ", Movie rating: " + movieRating;
+        return  movieName + "-" + movieRating;
     }
 }
 
