@@ -12,7 +12,8 @@ public class Main {
                     "1.Input movies \n" +
                     "2.Display movies and ratings \n" +
                     "3.Press 3 to input more movies \n" +
-                    "4.Press 4 to find statistics");
+                    "4.Press 4 to find statistics \n" +
+                    "5.Press 5 to search for a movie");
 
             int option = sc.nextInt();
             sc.nextLine();
@@ -29,6 +30,7 @@ public class Main {
             } else if (option == 4) {
                 averageRating(movies);
                 findMaxRating(movies);
+                findMinRating(movies);
             } else {
                 System.out.println("Invalid option.Please try again");
             }
@@ -129,6 +131,26 @@ public class Main {
             return;
         }
         System.out.println("Movie with minimum rating is: " + min.getMovieName());
+    }
+
+    public static void searchMovie(Movie[] movies, Scanner sc) {
+        System.out.println("Please input movie name:");
+        String inputtedMovieName = sc.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < movies.length; i++) {
+            if (movies[i] != null){
+                if (movies[i].getMovieName().equals(inputtedMovieName)) {
+                    System.out.println("Movie's rating:");
+                    found = true;
+                    System.out.println(movies[i].getMovieRating());
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("Movie not found");
+        }
     }
 }
 
