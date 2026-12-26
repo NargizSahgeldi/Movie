@@ -13,7 +13,10 @@ public class Main {
                     "2.Display movies and ratings \n" +
                     "3.Press 3 to input more movies \n" +
                     "4.Press 4 to find statistics \n" +
-                    "5.Press 5 to search for a movie");
+                    "5.Press 5 to search for a movie \n" +
+                    "6.Press 6 to update movie rating \n" +
+                    "7.Press 7 to delete a  \n" +
+                    "8.Press 8 to sort movies");
 
             int option = sc.nextInt();
             sc.nextLine();
@@ -31,6 +34,15 @@ public class Main {
                 averageRating(movies);
                 findMaxRating(movies);
                 findMinRating(movies);
+            } else if (option == 5) {
+                searchMovie(movies, sc);
+            } else if (option == 6) {
+                updateRating(sc, movies);
+            } else if (option == 7) {
+                deleteMovie();
+            } else if (option == 8) {
+                selectionSortMovies(movies);
+                bubbleSortMovies(movies);
             } else {
                 System.out.println("Invalid option.Please try again");
             }
@@ -140,7 +152,7 @@ public class Main {
         boolean found = false;
 
         for (int i = 0; i < movies.length; i++) {
-            if (movies[i] != null){
+            if (movies[i] != null) {
                 if (movies[i].getMovieName().equals(inputtedMovieName)) {
                     System.out.println("Movie's rating:");
                     found = true;
@@ -151,6 +163,66 @@ public class Main {
         if (!found) {
             System.out.println("Movie not found");
         }
+    }
+
+    public static void updateRating(Scanner sc, Movie[] movies) {
+        System.out.println("Please enter the name of the movie whose rating you wish to update:");
+        String userMovieName = sc.nextLine();
+
+        System.out.println("Please enter new rating:");
+        double updatedRating = sc.nextDouble();
+        sc.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < movies.length; i++) {
+            if (movies[i] != null) {
+                if (movies[i].getMovieName().equals(userMovieName)) {
+                    movies[i].setMovieRating(updatedRating);
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("Movie couldn't find");
+        }
+    }
+
+    public static void selectionSortMovies(Movie[] movies) {
+        for (int i = 0; i < movies.length - 1; i++) {
+            if(movies[i] != null){
+                int min_idx = i;
+
+                for (int j = i + 1; j < movies.length; j++) {
+                    if(movies[j] != null && movies[min_idx] !=null){
+                        if (movies[j].getMovieRating() < movies[min_idx].getMovieRating()) {
+                            min_idx = j;
+                        }
+                    }
+                }
+                Movie temp = movies[i];
+                movies[i] = movies[min_idx];
+                movies[min_idx] = temp;
+            }
+        }
+        System.out.println("Sorted array: ");
+        displayMoviesAndRatings(movies);
+    }
+
+    public static void bubbleSortMovies(Movie [] movies){
+        for(int i = 0; i < movies.length - 1; i++){
+            for (int j = 0; j < movies.length - 1- i;j++){
+               if(movies[j] != null && movies[j+1]!= null){
+                   if(movies[j].getMovieRating() > movies[j+1].getMovieRating()){
+                       Movie temp = movies[j];
+                       movies[j] = movies[j+1];
+                       movies[j+1] = temp;
+                   }
+               }
+            }
+        }
+        System.out.println("Sorted array: ");
+        displayMoviesAndRatings(movies);
     }
 }
 
