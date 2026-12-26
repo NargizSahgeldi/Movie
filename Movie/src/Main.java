@@ -39,7 +39,7 @@ public class Main {
             } else if (option == 6) {
                 updateRating(sc, movies);
             } else if (option == 7) {
-                deleteMovie();
+                movies = deleteMovie(sc,movies);
             } else if (option == 8) {
                 selectionSortMovies(movies);
                 bubbleSortMovies(movies);
@@ -186,6 +186,39 @@ public class Main {
         if (!found) {
             System.out.println("Movie couldn't find");
         }
+    }
+
+    public static Movie[] deleteMovie(Scanner sc,Movie []movies){
+        System.out.println("Please input the name of the movie you want to delete:");
+        String userMovieName = sc.nextLine();
+
+        boolean found = false;
+        for (int i = 0; i< movies.length; i++){
+            if (movies[i] != null){
+                if(movies[i].getMovieName().equalsIgnoreCase(userMovieName)){
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (!found){
+            System.out.println("Movie couldn't find");
+            return movies;
+        }
+
+        Movie[] newMovies = new Movie[movies.length - 1];
+
+        int j = 0;
+        for (int i = 0; i < movies.length; i++){
+            if(movies[i] != null){
+                if(!(movies[i].getMovieName().equalsIgnoreCase(userMovieName))){
+                    newMovies[j] = movies[i];
+                    j++;
+                }
+            }
+        }
+        System.out.println("Movie deleted");
+        return newMovies;
     }
 
     public static void selectionSortMovies(Movie[] movies) {
